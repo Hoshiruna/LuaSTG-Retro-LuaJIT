@@ -2,6 +2,7 @@ extern "C" {
 #define LUA_LIB
 #include "fs/fs.h"
 }
+#include <cstdint>
 #include <vector>
 #include <filesystem>
 #include <fstream>
@@ -135,7 +136,7 @@ namespace {
         std::error_code ec;
         auto const result = std::filesystem::file_size(utf8(path), ec);
         if (result != static_cast<std::uintmax_t>(-1)) {
-            if (ctx.push((result))) {
+            if (ctx.push(static_cast<std::uint64_t>(result))) {
                 return 1;
             }
             ec = std::make_error_code(std::errc::value_too_large);
